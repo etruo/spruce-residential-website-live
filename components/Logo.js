@@ -16,10 +16,10 @@ export default function Logo({ size = 44, className = '', textClassName = 'text-
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap leading-none ${className}`}>
       <span className="flex-none" style={{ width: size, height: size }}>
-        <Monogram className="w-full h-full" title="Spruce Residential" />
+        <Monogram className="w-full h-full" />
       </span>
       <span className={`flex flex-col font-semibold ${textClassName}`} style={{ letterSpacing: 0 }}>
-        <span className="block leading-[1.05]">Spruce</span>
+        <span className="block leading-[1.05]">Spruce</span><span className="sr-only"> </span>
         <span className="block leading-[1.05]">Residential</span>
       </span>
     </span>

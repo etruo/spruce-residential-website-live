@@ -33,7 +33,7 @@ export default function Navbar() {
       aria-label="Main"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
-        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center text-cream" aria-label={`${site.name} home`}>
+        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center text-cream">
           <Logo size={44} />
         </a>
 
@@ -60,7 +60,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full"
+          className="md:hidden flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
         >

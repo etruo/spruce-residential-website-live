@@ -53,7 +53,7 @@ export default function Contact() {
   };
 
   const inputClass = (field) =>
-    `w-full bg-sand border-[1.5px] rounded-xl px-4 py-3.5 text-sm text-forest font-brand outline-none transition-colors duration-200 placeholder:text-bark/50 ${
+    `w-full bg-sand border-[1.5px] rounded-xl px-4 py-3.5 text-sm text-forest font-brand outline-none transition-colors duration-200 placeholder:text-bark/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bark ${
       focused === field ? 'border-bark' : 'border-bark/30 hover:border-bark/60'
     }`;
   const labelClass = 'block eyebrow text-xs text-bark mb-2';

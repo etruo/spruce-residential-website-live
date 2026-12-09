@@ -22,6 +22,8 @@ cream / forest · earth / highlight · seaspray / sand · spruce / highlight · 
 
 Ethan's rule on top of the kit: reading content sits on cream with forest text and mahogany headings; panels are sand with bark. Green is for the logo, buttons and the one Why Spruce band, where body text is cream and only titles are highlight. Never highlight body text on green.
 
+Contrast, measured 2026-12-09 (WCAG needs 4.5:1 for body text, 3:1 for large): forest on cream 12.1, cream on spruce 8.4, highlight on spruce 9.7, bark on sand 5.1, sand on bark 5.1, sand on mahogany 13.6, forest on seaspray 7.2. **Sand on seaspray is 1.84 and fails for any text**, so seaspray bands use forest body text and mahogany headings; sand on seaspray is for marks and icons only. Highlight on earth is 3.9, large text only.
+
 ## Type
 
 Basic Sans. Headline semibold, subheadline regular ALL CAPS, body regular. Line height 1:1 on headlines, letter spacing 0 everywhere.

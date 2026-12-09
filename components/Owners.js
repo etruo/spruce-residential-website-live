@@ -34,6 +34,8 @@ export default function Owners() {
           <p className="text-base leading-relaxed max-w-xl mb-8">
             Spruce Residential is a locally rooted owner-operator. We manage everything from single-family homes to communities of up to 100 units across the Wichita metro, the way we manage our own: quick responses, careful upkeep, and honest reporting. Tell us about your property and we will call you.
           </p>
+          {/* Figure vouched by Ethan 2026-12-09, same as the hero line. */}
+          <p className="text-sm text-sand/90 mb-8 -mt-4">150+ homes under management across the Wichita metro.</p>
           <a
             href="#contact"
             onClick={openOwnerInquiry}

@@ -38,7 +38,7 @@ export default function About() {
           <p className="text-base leading-relaxed mb-6">
             Spruce Residential was founded with a simple belief: that property management should be about people, not just properties. We saw an industry full of impersonal service and decided to do it differently.
           </p>
-          <blockquote className="border-l-[3px] border-bark pl-6 my-8 text-xl italic text-mahogany leading-snug">
+          <blockquote className="my-8 text-xl italic text-mahogany leading-snug max-w-[34ch]">
             &ldquo;We don&apos;t just manage homes. We help build the kind of neighborhoods we&apos;d want to live in ourselves.&rdquo;
           </blockquote>
           <p className="text-base leading-relaxed mb-8">
@@ -56,13 +56,15 @@ export default function About() {
           </a>
         </SlideIn>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <StaggerContainer className="flex flex-col divide-y divide-bark/20 border-y border-bark/20">
           {aboutValues.map(({ Icon, title, description }) => (
-            <StaggerItem key={title} className="h-full">
-              <div className="h-full rounded-2xl bg-sand p-6 text-bark">
-                <Icon className="w-8 h-8 mb-4" />
-                <h3 className="text-lg text-mahogany mb-2">{title}</h3>
-                <p className="text-[0.9rem] leading-relaxed">{description}</p>
+            <StaggerItem key={title}>
+              <div className="grid grid-cols-[2.25rem_1fr] gap-4 py-6">
+                <Icon className="w-7 h-7 text-bark mt-0.5" />
+                <div>
+                  <h3 className="text-lg text-mahogany mb-1.5">{title}</h3>
+                  <p className="text-[0.95rem] leading-relaxed max-w-[52ch]">{description}</p>
+                </div>
               </div>
             </StaggerItem>
           ))}

@@ -18,12 +18,17 @@ export default function Listings() {
         </FadeUp>
 
         <FadeUp delay={0.15}>
-          <iframe
-            src={site.appfolio.listings}
-            className="appfolio-iframe"
-            title="Spruce Residential available listings"
-            loading="lazy"
-          />
+          <div className="relative overflow-hidden rounded-2xl bg-white">
+            <p className="absolute inset-x-0 top-10 text-center text-sm text-forest" aria-hidden="true">
+              Loading available homes from AppFolio...
+            </p>
+            <iframe
+              src={site.appfolio.listings}
+              className="appfolio-iframe"
+              title="Spruce Residential available listings"
+              loading="lazy"
+            />
+          </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
               href={site.appfolio.listings}

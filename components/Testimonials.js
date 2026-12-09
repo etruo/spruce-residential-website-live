@@ -46,10 +46,10 @@ export default function Testimonials() {
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {testimonials.map((t) => (
             <StaggerItem key={t.quote} className="h-full">
-              <figure className="h-full rounded-2xl bg-seaspray p-6 text-sand flex flex-col gap-4">
+              <figure className="h-full rounded-2xl bg-seaspray p-6 text-forest flex flex-col gap-4">
                 <blockquote className="text-[0.95rem] leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-auto">
-                  <p className="font-semibold">{t.name}</p>
+                  <p className="font-semibold text-mahogany">{t.name}</p>
                   <p className="text-sm">{t.detail} · {t.years}</p>
                 </figcaption>
               </figure>

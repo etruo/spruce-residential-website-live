@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10 pb-12 border-b border-cream/15">
           <div>
-            <a href="#home" className="inline-flex text-cream mb-5" aria-label={`${site.name} home`}>
+            <a href="#home" className="inline-flex text-cream mb-5">
               <Logo size={44} />
             </a>
             <p className="text-sm leading-relaxed max-w-[300px] text-cream/85">{site.description}</p>
@@ -32,7 +32,7 @@ export default function Footer() {
 
           {Object.entries(columns).map(([heading, links]) => (
             <div key={heading}>
-              <h4 className="eyebrow text-xs text-highlight mb-4">{heading}</h4>
+              <h3 className="eyebrow text-xs text-highlight mb-4">{heading}</h3>
               <ul className="flex flex-col gap-2.5">
                 {links.map((link) => (
                   <li key={link.label} className="text-sm text-cream/85">
