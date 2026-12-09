@@ -32,7 +32,7 @@ export default function Values() {
             Management that actually feels{' '}
             <span className="relative inline-block italic text-highlight">
               personal
-              <Squiggle className="absolute left-0 right-0 -bottom-[0.3em] w-full h-[0.35em] text-seaspray" />
+              <Squiggle className="absolute left-0 -bottom-[0.32em] w-full h-[0.45em] text-seaspray" preserveAspectRatio="none" />
             </span>
             .
           </h2>
