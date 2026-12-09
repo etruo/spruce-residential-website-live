@@ -1,5 +1,5 @@
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
+import HeroCarousel from '@/components/HeroCarousel';
 import Values from '@/components/Values';
 import Listings from '@/components/Listings';
 import Testimonials from '@/components/Testimonials';
@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <main>
       <Navbar />
-      <Hero />
+      <HeroCarousel />
       <Values />
       <Listings />
       <Testimonials />

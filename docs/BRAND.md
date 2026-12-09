@@ -7,12 +7,12 @@ Source: Spruce Residential Brand Kit v1.0, October 2026 (pages 12-15), and Ethan
 | Name | Hex | Where the site uses it |
 |---|---|---|
 | cream | #E9E2D0 | page ground, hero, contact, testimonials band |
-| spruce | #35420A | buttons, logo on light, Why Spruce band |
+| spruce | #35420A | buttons, logo on light, card outlines |
 | earth | #797D42 | sparingly (scrollbar, hairlines) |
-| highlight | #DAFEA4 | button text on spruce, titles on the green band, nav pill |
-| seaspray | #88B7C1 | quote cards, Resident tools band, squiggle underline |
-| bark | #935210 | Available homes band, text on sand, accent word in headlines |
-| sand | #FFE9C0 | panels, form fields, tiles |
+| highlight | #DAFEA4 | button text on spruce, nav pill |
+| seaspray | #88B7C1 | squiggle underline, small accents only |
+| bark | #935210 | text on sand, eyebrows, accent word in headlines |
+| sand | #FFE9C0 | Available homes band, panels, form fields, tiles, quote cards |
 | forest | #162802 | body text, nav, footer |
 | mahogany | #351A00 | headings, Owners band |
 
@@ -40,4 +40,4 @@ The monogram is SVG paths from the kit. The words "Spruce Residential" are live 
 
 ## Band order on the home page
 
-cream hero with photos · spruce Why Spruce · bark Available homes · cream What residents say with seaspray cards · seaspray Resident tools · mahogany For owners · cream About + Contact · forest footer
+full-screen photo carousel hero · cream Why Spruce (spruce-outlined cards) · sand Available homes · cream What residents say (sand cards) · cream Resident tools (sand tiles) · mahogany For owners, the one dark band · cream About + Contact · forest footer. Ethan 12/9 pm: the earlier spruce / bark / seaspray band sequence read as loud; the page is now cream and sand with one dark band, green only on buttons and the logo, seaspray only on the squiggle.
