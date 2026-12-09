@@ -10,6 +10,6 @@ Lighthouse mobile (simulated throttling), live site vs this build served locally
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
 | Live spruceresidential.com, 2026-12-09 | 87 | 87 | 79 | 100 |
-| This branch, final local build | see PR | see PR | 79 | 100 |
+| This branch, final local build | 94 | 96 | 79 | 100 |
 
 Best practices is held at 79 on both by the AppFolio listings iframe (third-party cookies).
