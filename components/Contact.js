@@ -59,7 +59,7 @@ export default function Contact({ defaultType = 'general', heading = "Let's talk
   const labelClass = 'block eyebrow text-xs text-spruce mb-2';
 
   return (
-    <section id="contact" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest border-t border-spruce/20">
+    <section id="contact" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest">
       <div className="max-w-7xl mx-auto grid md:grid-cols-[0.8fr_1.2fr] gap-12 md:gap-20 items-start">
         <SlideIn direction="left">
           <p className="eyebrow text-sm text-spruce mb-3">Contact</p>
