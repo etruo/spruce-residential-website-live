@@ -1,15 +1,19 @@
 import { NextResponse } from 'next/server';
 import { site } from '@/lib/site';
 
-// Website inquiry form. Validates, drops bots, and emails the message through Resend's
-// REST API (no SDK). Without RESEND_API_KEY it runs dry: it logs what it would send and
-// returns ok, so the form works on previews before the key exists.
+// Website inquiry form. Validates, drops bots, rate-limits, and emails the message
+// through Resend's REST API (no SDK). Without RESEND_API_KEY it runs dry on previews
+// and local builds (logs the full message, returns ok). In production without a key
+// it refuses, so the visitor sees the phone and email fallback instead of a false
+// "sent". Every email also goes to a records inbox so the SMS consent answer has a
+// durable home regardless of who the inquiry was routed to.
 //
 // Env (set in Vercel):
 //   RESEND_API_KEY        from resend.com, domain spruceresidential.com verified
 //   INQUIRY_FROM          e.g. "Spruce Residential <website@spruceresidential.com>"
 //   INQUIRY_TO            default inbox, default hello@spruceresidential.com
 //   INQUIRY_TO_OWNERS     comma-separated inboxes for "Property owner" inquiries (Ethan + Brisa)
+//   INQUIRY_RECORDS       bcc on every send, default INQUIRY_TO (consent record)
 //   INQUIRY_CC            optional, e.g. the AppFolio inbound lead address once confirmed
 
 export const runtime = 'nodejs';
@@ -22,6 +26,31 @@ const TYPES = {
   owner: 'Property owner',
   other: 'Something else',
 };
+
+// Best-effort per-IP limit: 5 submissions per 10 minutes per warm serverless instance.
+const WINDOW_MS = 10 * 60 * 1000;
+const LIMIT = 5;
+const hits = new Map();
+function rateLimited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > LIMIT;
+}
+
+function sameOrigin(request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return true; // same-origin fetches from older browsers omit it
+  try {
+    const host = new URL(origin).host;
+    const own = new URL(site.url).host;
+    return host === own || host === `www.${own}` || host.endsWith('.vercel.app') || host.startsWith('localhost');
+  } catch {
+    return false;
+  }
+}
 
 function clean(value, max) {
   return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -39,10 +68,21 @@ function splitList(v) {
 }
 
 export async function POST(request) {
+  if (!sameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: 'Bad origin.' }, { status: 403 });
+  }
+  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  if (rateLimited(ip)) {
+    return NextResponse.json({ ok: false, error: 'Too many messages in a row. Please call us instead.' }, { status: 429 });
+  }
+
   let body;
   try {
     body = await request.json();
   } catch {
+    return NextResponse.json({ ok: false, error: 'Bad request.' }, { status: 400 });
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return NextResponse.json({ ok: false, error: 'Bad request.' }, { status: 400 });
   }
 
@@ -68,15 +108,14 @@ export async function POST(request) {
 
   const receivedAt = new Date().toISOString();
   const typeLabel = TYPES[type];
-  const to = type === 'owner'
-    ? splitList(process.env.INQUIRY_TO_OWNERS).length
-      ? splitList(process.env.INQUIRY_TO_OWNERS)
-      : [process.env.INQUIRY_TO || site.email]
-    : [process.env.INQUIRY_TO || site.email];
+  const defaultTo = [process.env.INQUIRY_TO || site.email];
+  const owners = splitList(process.env.INQUIRY_TO_OWNERS);
+  const to = type === 'owner' && owners.length ? owners : defaultTo;
   const cc = splitList(process.env.INQUIRY_CC);
+  const bcc = splitList(process.env.INQUIRY_RECORDS || process.env.INQUIRY_TO || site.email).filter((a) => !to.includes(a));
   const subject = `Website inquiry · ${typeLabel} · ${name}`;
 
-  const lines = [
+  const text = [
     `Type: ${typeLabel}`,
     `Name: ${name}`,
     `Email: ${email}`,
@@ -86,13 +125,17 @@ export async function POST(request) {
     `Page: ${page || '(unknown)'}`,
     '',
     message,
-  ];
-  const text = lines.join('\n');
+  ].join('\n');
   const html = `<pre style="font-family:system-ui,sans-serif;white-space:pre-wrap">${escapeHtml(text)}</pre>`;
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.log('[inquiry dry-run] would send', JSON.stringify({ to, cc, subject, replyTo: email, smsConsent, receivedAt }));
+    if (process.env.VERCEL_ENV === 'production') {
+      // Never show a false "sent" on the live site. The log keeps the message.
+      console.error('[inquiry] RESEND_API_KEY missing in production; message not sent', JSON.stringify({ to, subject, text }));
+      return NextResponse.json({ ok: false, error: 'Our form is not taking messages right now.' }, { status: 503 });
+    }
+    console.log('[inquiry dry-run] would send', JSON.stringify({ to, cc, bcc, subject, replyTo: email, text }));
     return NextResponse.json({ ok: true, dryRun: true });
   }
 
@@ -101,18 +144,27 @@ export async function POST(request) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to, cc: cc.length ? cc : undefined, reply_to: email, subject, text, html }),
+      body: JSON.stringify({
+        from,
+        to,
+        cc: cc.length ? cc : undefined,
+        bcc: bcc.length ? bcc : undefined,
+        reply_to: email,
+        subject,
+        text,
+        html,
+      }),
     });
     if (!res.ok) {
       const detail = await res.text().catch(() => '');
-      console.error('[inquiry] resend failed', res.status, detail.slice(0, 500));
+      console.error('[inquiry] resend failed', res.status, detail.slice(0, 500), JSON.stringify({ subject, text }));
       return NextResponse.json({ ok: false, error: 'We could not send your message.' }, { status: 502 });
     }
     const data = await res.json().catch(() => ({}));
-    console.log('[inquiry] sent', JSON.stringify({ id: data.id, to, subject, receivedAt }));
+    console.log('[inquiry] sent', JSON.stringify({ id: data.id, to, bcc, subject, smsConsent, receivedAt }));
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error('[inquiry] error', err?.message);
+    console.error('[inquiry] error', err?.message, JSON.stringify({ subject, text }));
     return NextResponse.json({ ok: false, error: 'We could not send your message.' }, { status: 502 });
   }
 }

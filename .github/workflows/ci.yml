@@ -24,9 +24,9 @@ jobs:
           fi
       - name: NAP guard, address comes from lib/site.js only
         run: |
-          if grep -rn "604 W Texas" app components | grep -v "lib/site"; then
+          if grep -rn "604 W Texas" app components; then
             echo "Hard-coded address outside lib/site.js"; exit 1
           fi
-          if grep -rn "Wichita, Kansas$" app components; then
+          if grep -rnE "Wichita, Kansas\b" app components | grep -v "Wichita, Kansas metro" | grep -v "keywords:"; then
             echo "Old address spelling found"; exit 1
           fi

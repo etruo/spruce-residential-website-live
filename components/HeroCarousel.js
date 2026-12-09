@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { site } from '@/lib/site';
+import { scrollToAnchor } from '@/lib/scroll';
 
 // Full-screen photo carousel of homes we manage, text in front (Ethan, 2026-12-09).
 // A forest gradient scrim keeps the cream text readable on any photo; no bubble.
@@ -19,28 +20,29 @@ const slides = [
 
 const INTERVAL_MS = 6000;
 
-const scrollTo = (e, href) => {
-  e.preventDefault();
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-};
 
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Restarts whenever the visitor picks a slide, so a chosen photo gets its full time.
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || paused) return undefined;
     const t = setInterval(() => setIndex((i) => (i + 1) % slides.length), INTERVAL_MS);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, index]);
+
+  // Pause only for a real mouse hover; touch devices fire enter without leave.
+  const onPointerEnter = (e) => { if (e.pointerType === 'mouse') setPaused(true); };
+  const onPointerLeave = (e) => { if (e.pointerType === 'mouse') setPaused(false); };
 
   return (
     <section
       id="home"
       className="relative isolate h-[100svh] min-h-[600px] max-h-[960px] flex items-end md:items-center bg-forest text-cream overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       aria-roledescription="carousel"
       aria-label="Homes we manage"
     >
@@ -73,7 +75,7 @@ export default function HeroCarousel() {
         <div className="flex flex-wrap gap-3">
           <a
             href="#listings"
-            onClick={(e) => scrollTo(e, '#listings')}
+            onClick={(e) => scrollToAnchor(e, '#listings')}
             className="inline-flex items-center rounded-full bg-highlight px-7 py-3.5 text-[0.95rem] font-semibold text-spruce transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
           >
             Browse homes
