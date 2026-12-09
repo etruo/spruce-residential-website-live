@@ -17,7 +17,7 @@ const footerLinks = {
   Contact: [
     { label: 'hello@spruceresidential.com', href: 'mailto:hello@spruceresidential.com' },
     { label: '(316) 444-4365', href: 'tel:3164444365' },
-    { label: 'Wichita, KS', href: '#' },
+    { label: '604 W Texas Ave, Wichita, KS 67213', href: 'https://maps.google.com/?q=604+W+Texas+Ave,+Wichita,+KS+67213', external: true },
   ],
 };
 
