@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
           <ol className="list-decimal pl-6 space-y-3">
             <li>The Spruce Residential messaging program consists of general conversational messaging to answer questions, provide support, send transactional notifications (such as rent reminders, maintenance updates, and lease-related communications), and deliver other informational messages related to your tenancy or inquiry.</li>
             <li>You can cancel the SMS service at any time. Just text "STOP" to the phone number from which you received messages. After you send the SMS message "STOP" to us, we will send you an SMS message to confirm that you have been unsubscribed. After this, you will no longer receive SMS messages from us. If you want to join again, just sign up as you did the first time and we will start sending SMS messages to you again.</li>
-            <li>If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance, or you can get help directly at hello@spruceresidential.com or by calling (316) 444-4365.</li>
+            <li>If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance, or you can get help directly at {site.email} or by calling {site.phone.display}.</li>
             <li>Carriers are not liable for delayed or undelivered messages.</li>
             <li>As always, message and data rates may apply for any messages sent to you from us and to us from you. Message frequency will vary based on communication needs. If you have any questions about your text plan or data plan, it is best to contact your wireless provider.</li>
             <li>By providing your phone number and opting in to our messaging program — whether through our website contact form, resident portal activation (AppFolio), or other written or electronic means — you expressly consent to receive informational and transactional text messages from Spruce Residential LLC. Consent is not a condition of any purchase or tenancy.</li>
@@ -108,7 +108,7 @@ export default function PrivacyPolicy() {
             <li><strong>Opt-Out of Communications:</strong> Unsubscribe from email communications or text STOP to opt out of SMS messages.</li>
             <li><strong>Do Not Sell:</strong> We do not sell your personal information.</li>
           </ul>
-          <p>To exercise any of these rights, contact us at hello@spruceresidential.com or (316) 444-4365.</p>
+          <p>To exercise any of these rights, contact us at {site.email} or {site.phone.display}.</p>
 
           <h2 className="text-xl text-mahogany mt-10 mb-4">10. Third-Party Links and Services</h2>
           <p>Our Site may contain links to third-party websites and services, including our AppFolio resident portal. We are not responsible for the privacy practices of these third parties.</p>
