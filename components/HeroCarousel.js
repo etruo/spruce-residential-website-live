@@ -11,10 +11,11 @@ import { scrollToAnchor } from '@/lib/scroll';
 // names its property so Ethan can swap any he does not want shown.
 const slides = [
   { src: '/photos/hero-stoneybrook-pool.jpg', alt: 'Community pool at Stoneybrook seen from above', place: 'Stoneybrook' },
+  { src: '/photos/hero-155-n-dowell-front.jpg', alt: 'Renovated single-story home with a covered front porch and wide lawn', place: '155 N Dowell' },
   { src: '/photos/hero-150-s-tyler.jpg', alt: 'Single-story home with a wide lawn and attached garage', place: '150 S Tyler Rd' },
+  { src: '/photos/hero-155-n-dowell-door.jpg', alt: 'White renovated home with a red front door and fenced yard', place: '155 N Dowell' },
   { src: '/photos/hero-glendale-916.jpg', alt: 'Duplex with a shared front lawn under mature trees', place: 'Glendale' },
   { src: '/photos/hero-1825-park-place.jpg', alt: 'Two-story home with a covered front porch', place: '1825 N Park Place' },
-  { src: '/photos/hero-glendale-948.jpg', alt: 'Single-story duplex with grey siding', place: 'Glendale' },
   { src: '/photos/hero-stoneybrook-clubhouse.jpg', alt: 'Clubhouse lounge with a beamed ceiling', place: 'Stoneybrook clubhouse' },
 ];
 
