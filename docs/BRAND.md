@@ -1,0 +1,41 @@
+# Brand on the site
+
+Source: Spruce Residential Brand Kit v1.0, October 2026 (pages 12-15), and Ethan's rulings of 2026-12-09.
+
+## Colors (tailwind names)
+
+| Name | Hex | Where the site uses it |
+|---|---|---|
+| cream | #E9E2D0 | page ground, hero, contact, testimonials band |
+| spruce | #35420A | buttons, logo on light, Why Spruce band |
+| earth | #797D42 | sparingly (scrollbar, hairlines) |
+| highlight | #DAFEA4 | button text on spruce, titles on the green band, nav pill |
+| seaspray | #88B7C1 | quote cards, Resident tools band, squiggle underline |
+| bark | #935210 | Available homes band, text on sand, accent word in headlines |
+| sand | #FFE9C0 | panels, form fields, tiles |
+| forest | #162802 | body text, nav, footer |
+| mahogany | #351A00 | headings, Owners band |
+
+## Approved pairings (background / text)
+
+cream / forest · earth / highlight · seaspray / sand · spruce / highlight · sand / bark · mahogany / sand
+
+Ethan's rule on top of the kit: reading content sits on cream with forest text and mahogany headings; panels are sand with bark. Green is for the logo, buttons and the one Why Spruce band, where body text is cream and only titles are highlight. Never highlight body text on green.
+
+## Type
+
+Basic Sans. Headline semibold, subheadline regular ALL CAPS, body regular. Line height 1:1 on headlines, letter spacing 0 everywhere.
+
+Until the Adobe Fonts kit ID arrives the site loads Figtree 400/600 through `next/font` in `app/layout.js` and exposes it as `--font-brand`. The swap is one change in that file.
+
+## Logo
+
+The monogram is SVG paths from the kit. The words "Spruce Residential" are live text in the site font (`components/Logo.js`), never the designer's SVG text, which depends on Basic Sans being installed and breaks without it. Favicon and apple icon are the monogram alone.
+
+## Icons
+
+`components/icons/` holds the kit's fifteen filled icons as React components with `currentColor` fills. Use these before any generic icon library.
+
+## Band order on the home page
+
+cream hero with photos · spruce Why Spruce · bark Available homes · cream What residents say with seaspray cards · seaspray Resident tools · mahogany For owners · cream About + Contact · forest footer
