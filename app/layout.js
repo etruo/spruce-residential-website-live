@@ -1,6 +1,7 @@
 import { Figtree } from 'next/font/google';
 import './globals.css';
 import { site } from '@/lib/site';
+import LocalBusinessJsonLd from '@/components/LocalBusinessJsonLd';
 
 // Brand typeface is Basic Sans (Adobe Fonts). Until the Adobe kit ID arrives, Figtree
 // stands in with the same two weights the kit uses (regular 400, semibold 600).
@@ -31,7 +32,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={brandFont.variable}>
-      <body className="font-brand">{children}</body>
+      <body className="font-brand">
+        <LocalBusinessJsonLd />
+        {children}
+      </body>
     </html>
   );
 }
