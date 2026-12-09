@@ -5,12 +5,12 @@ import { site } from '@/lib/site';
 
 export default function Listings() {
   return (
-    <section id="listings" className="py-20 md:py-24 px-6 md:px-12 bg-sand text-bark">
+    <section id="listings" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest">
       <div className="max-w-7xl mx-auto">
         <FadeUp>
-          <p className="eyebrow text-sm mb-3">Available homes</p>
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-mahogany mb-4">
-            Find your next <em>home</em>.
+          <p className="eyebrow text-sm mb-3 text-spruce">Available homes</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-forest mb-4">
+            Find your next <em className="text-spruce">home</em>.
           </h2>
           <p className="text-base leading-relaxed max-w-xl mb-8">
             Browse our currently available rentals across the Wichita metro. Listings update automatically, so what you see is what is available right now.
@@ -18,7 +18,7 @@ export default function Listings() {
         </FadeUp>
 
         <FadeUp delay={0.15}>
-          <div className="relative overflow-hidden rounded-2xl bg-white border border-bark/15">
+          <div className="relative overflow-hidden rounded-2xl bg-white border border-spruce/20">
             <p className="absolute inset-x-0 top-10 text-center text-sm text-forest" aria-hidden="true">
               Loading available homes from AppFolio...
             </p>

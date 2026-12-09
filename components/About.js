@@ -2,6 +2,7 @@
 
 import { SlideIn, StaggerContainer, StaggerItem } from './Animations';
 import { TreeIcon, HouseIcon, KeyIcon, PropertyIcon } from './icons';
+import { scrollToAnchor } from '@/lib/scroll';
 
 const aboutValues = [
   {
@@ -28,17 +29,17 @@ const aboutValues = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest">
+    <section id="about" className="py-20 md:py-24 px-6 md:px-12 bg-forest text-cream">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
         <SlideIn direction="left">
-          <p className="eyebrow text-sm text-bark mb-3">Our story</p>
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-mahogany mb-6">
+          <p className="eyebrow text-sm text-highlight mb-3">Our story</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-cream mb-6">
             Rooted in Wichita.<br />Invested in you.
           </h2>
           <p className="text-base leading-relaxed mb-6">
             Spruce Residential was founded with a simple belief: that property management should be about people, not just properties. We saw an industry full of impersonal service and decided to do it differently.
           </p>
-          <blockquote className="my-8 text-xl italic text-mahogany leading-snug max-w-[34ch]">
+          <blockquote className="my-8 text-xl italic text-highlight leading-snug max-w-[34ch]">
             &ldquo;We don&apos;t just manage homes. We help build the kind of neighborhoods we&apos;d want to live in ourselves.&rdquo;
           </blockquote>
           <p className="text-base leading-relaxed mb-8">
@@ -46,23 +47,20 @@ export default function About() {
           </p>
           <a
             href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="inline-flex items-center rounded-full bg-spruce px-7 py-3.5 text-[0.95rem] font-semibold text-highlight transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spruce"
+            onClick={(e) => scrollToAnchor(e, '#contact')}
+            className="inline-flex items-center rounded-full bg-highlight px-7 py-3.5 text-[0.95rem] font-semibold text-spruce transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
           >
             Get in touch
           </a>
         </SlideIn>
 
-        <StaggerContainer className="flex flex-col divide-y divide-bark/20 border-y border-bark/20">
+        <StaggerContainer className="flex flex-col divide-y divide-cream/20 border-y border-cream/20">
           {aboutValues.map(({ Icon, title, description }) => (
             <StaggerItem key={title}>
               <div className="grid grid-cols-[2.25rem_1fr] gap-4 py-6">
-                <Icon className="w-7 h-7 text-bark mt-0.5" />
+                <Icon className="w-7 h-7 text-highlight mt-0.5" />
                 <div>
-                  <h3 className="text-lg text-mahogany mb-1.5">{title}</h3>
+                  <h3 className="text-lg text-cream mb-1.5">{title}</h3>
                   <p className="text-[0.95rem] leading-relaxed max-w-[52ch]">{description}</p>
                 </div>
               </div>

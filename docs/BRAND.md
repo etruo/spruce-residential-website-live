@@ -20,7 +20,7 @@ Source: Spruce Residential Brand Kit v1.0, October 2026 (pages 12-15), and Ethan
 
 cream / forest · earth / highlight · seaspray / sand · spruce / highlight · sand / bark · mahogany / sand
 
-Ethan's rule on top of the kit: reading content sits on cream with forest text and mahogany headings; panels are sand with bark. Green is for the logo, buttons and the one Why Spruce band, where body text is cream and only titles are highlight. Never highlight body text on green.
+Ethan's rule on top of the kit: reading content sits on cream with forest text and mahogany headings; panels are sand with bark. Green is for the logo, buttons, card outlines and the dark bands (forest ground, cream text, one highlight word at most). Never highlight body text on green.
 
 Contrast, measured 2026-12-09 (WCAG needs 4.5:1 for body text, 3:1 for large): forest on cream 12.1, cream on spruce 8.4, highlight on spruce 9.7, bark on sand 5.1, sand on bark 5.1, sand on mahogany 13.6, forest on seaspray 7.2. **Sand on seaspray is 1.84 and fails for any text**, so seaspray bands use forest body text and mahogany headings; sand on seaspray is for marks and icons only. Highlight on earth is 3.9, large text only.
 
@@ -40,4 +40,4 @@ The monogram is SVG paths from the kit. The words "Spruce Residential" are live 
 
 ## Band order on the home page
 
-full-screen photo carousel hero · cream Why Spruce (spruce-outlined cards) · sand Available homes · cream What residents say (sand cards) · cream Resident tools (sand tiles) · mahogany For owners, the one dark band · cream About + Contact · forest footer. Ethan 12/9 pm: the earlier spruce / bark / seaspray band sequence read as loud; the page is now cream and sand with one dark band, green only on buttons and the logo, seaspray only on the squiggle.
+photo carousel hero (forest scrim) · cream Why Spruce (spruce-outlined cards) · forest Our story (cream text, highlight accents) · cream Available homes · forest Resident tools (cream tiles) · cream What residents say (plain columns) · cream Contact · forest footer. Owners live on /owners (cream). Ethan 12/9 evening: the warm sand/bark/mahogany bands below the hero felt off against the cool dark hero, so the page now alternates forest and cream like the hero and footer; green is the only accent on cream, highlight the only accent on forest; bark, sand, seaspray and mahogany are reserved (sand tints the form fields, seaspray draws the squiggle).

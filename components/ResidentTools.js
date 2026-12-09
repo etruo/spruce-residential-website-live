@@ -13,11 +13,11 @@ const icons = {
 
 export default function ResidentTools() {
   return (
-    <section id="residents" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest border-t border-bark/15">
+    <section id="residents" className="py-20 md:py-24 px-6 md:px-12 bg-forest text-cream">
       <div className="max-w-7xl mx-auto">
         <FadeUp>
-          <p className="eyebrow text-sm mb-3 text-bark">Already a resident</p>
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-mahogany mb-4">
+          <p className="eyebrow text-sm mb-3 text-highlight">Already a resident</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-cream mb-4">
             Everything for your home, in one place.
           </h2>
           <p className="text-base leading-relaxed max-w-xl">
@@ -34,12 +34,12 @@ export default function ResidentTools() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col gap-3 rounded-2xl bg-sand p-6 text-bark transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bark"
+                  className="group flex h-full flex-col gap-3 rounded-2xl bg-cream p-6 text-forest transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                 >
-                  <Icon className="w-8 h-8" />
-                  <span className="font-semibold text-mahogany text-lg leading-tight">{link.label}</span>
+                  <Icon className="w-8 h-8 text-spruce" />
+                  <span className="font-semibold text-forest text-lg leading-tight">{link.label}</span>
                   <span className="text-sm">{link.blurb}</span>
-                  <span className="mt-auto text-xs">Opens AppFolio</span>
+                  <span className="mt-auto text-xs text-spruce">Opens AppFolio</span>
                 </a>
               </StaggerItem>
             );

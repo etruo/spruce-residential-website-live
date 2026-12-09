@@ -5,9 +5,9 @@ import { site, addressLine, mapsUrl, residentLinks } from '@/lib/site';
 const columns = {
   Residents: residentLinks.map((l) => ({ label: l.label, href: l.href, external: true })),
   Company: [
-    { label: 'About', href: '#about' },
-    { label: 'For property owners', href: '#owners' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About', href: '/#about' },
+    { label: 'For property owners', href: '/owners' },
+    { label: 'Contact', href: '/#contact' },
     { label: 'Privacy policy', href: '/privacy' },
   ],
   Contact: [
@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10 pb-12 border-b border-cream/15">
           <div>
-            <a href="#home" className="inline-flex text-cream mb-5">
+            <a href="/" className="inline-flex text-cream mb-5">
               <Logo size={44} />
             </a>
             <p className="text-sm leading-relaxed max-w-[300px] text-cream/85">{site.description}</p>

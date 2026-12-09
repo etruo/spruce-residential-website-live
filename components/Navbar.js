@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
 import { site, navLinks } from '@/lib/site';
+import { scrollToAnchor } from '@/lib/scroll';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -16,10 +17,9 @@ export default function Navbar() {
   }, []);
 
   const handleNavClick = (e, href) => {
-    e.preventDefault();
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const hash = href.startsWith('/#') ? href.slice(1) : href.startsWith('#') ? href : null;
+    if (hash && window.location.pathname === '/') scrollToAnchor(e, hash);
   };
 
   return (
@@ -33,7 +33,7 @@ export default function Navbar() {
       aria-label="Main"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
-        <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="flex items-center text-cream">
+        <a href="/" className="flex items-center text-cream">
           <Logo size={44} />
         </a>
 

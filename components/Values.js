@@ -27,10 +27,10 @@ export default function Values() {
     <section id="values" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest">
       <div className="max-w-7xl mx-auto">
         <FadeUp className="text-center mb-14">
-          <p className="eyebrow text-sm text-bark mb-3">Why Spruce</p>
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-mahogany mb-4 mx-auto max-w-[18ch]">
+          <p className="eyebrow text-sm text-spruce mb-3">Why Spruce</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-forest mb-4 mx-auto max-w-[18ch]">
             Management that actually feels{' '}
-            <span className="relative inline-block italic text-bark">
+            <span className="relative inline-block italic text-spruce">
               personal
               <Squiggle className="absolute left-0 -bottom-[0.32em] w-full h-[0.45em] text-seaspray" preserveAspectRatio="none" />
             </span>
