@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Brand guard, old palette and fonts must be gone
+        run: |
+          if grep -rnwE "terracotta|sage|charcoal|warm-white|warm-gray" app components lib tailwind.config.js \
+             || grep -rnE "DM Serif|Plus Jakarta|#C67A5C|#7A8B6F|#F5F0E8|#2C2C2C" app components lib tailwind.config.js; then
+            echo "Old palette or fonts found"; exit 1
+          fi
+      - name: NAP guard, address comes from lib/site.js only
+        run: |
+          if grep -rn "604 W Texas" app components | grep -v "lib/site"; then
+            echo "Hard-coded address outside lib/site.js"; exit 1
+          fi
+          if grep -rn "Wichita, Kansas$" app components; then
+            echo "Old address spelling found"; exit 1
+          fi
