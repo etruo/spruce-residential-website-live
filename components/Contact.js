@@ -1,28 +1,51 @@
 'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { FadeUp, SlideIn } from './Animations';
-import { Send, Phone, Mail, MapPin } from 'lucide-react';
+import { PhoneIcon, MailIcon, HouseIcon } from './icons';
+import { site, addressLine, mapsUrl } from '@/lib/site';
+
+const inquiryTypes = [
+  { value: 'general', label: 'General inquiry' },
+  { value: 'renting', label: 'Renting a home' },
+  { value: 'resident', label: 'Current resident' },
+  { value: 'owner', label: 'Property owner' },
+  { value: 'other', label: 'Something else' },
+];
+
+const emptyForm = { name: '', email: '', phone: '', type: 'general', message: '', smsConsent: '', website: '' };
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    type: 'general',
-    message: '',
-    smsOptIn: false,
-  });
-  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState(emptyForm);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [error, setError] = useState('');
   const [focused, setFocused] = useState(null);
 
-  const handleSubmit = (e) => {
+  // The Owners section preselects "Property owner" through this event.
+  useEffect(() => {
+    const onInquiry = (e) => setFormData((f) => ({ ...f, type: e.detail?.type || f.type }));
+    window.addEventListener('spruce:inquiry', onInquiry);
+    return () => window.removeEventListener('spruce:inquiry', onInquiry);
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In production, wire this up to an API route, Formspree, or email service
-    // For now, show success state
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    setStatus('sending');
+    setError('');
+    try {
+      const res = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, page: window.location.href }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong.');
+      setStatus('sent');
+      setFormData(emptyForm);
+    } catch (err) {
+      setStatus('error');
+      setError(err.message || 'Something went wrong.');
+    }
   };
 
   const handleChange = (e) => {
@@ -30,78 +53,67 @@ export default function Contact() {
   };
 
   const inputClass = (field) =>
-    `w-full bg-warm-white border-[1.5px] rounded-xl px-4 py-3.5 text-sm text-charcoal font-body outline-none transition-all duration-300 ${
-      focused === field
-        ? 'border-sage shadow-[0_0_0_3px_rgba(122,139,111,0.12)]'
-        : 'border-cream-dark hover:border-warm-gray'
+    `w-full bg-sand border-[1.5px] rounded-xl px-4 py-3.5 text-sm text-forest font-brand outline-none transition-colors duration-200 placeholder:text-bark/50 ${
+      focused === field ? 'border-bark' : 'border-bark/30 hover:border-bark/60'
     }`;
+  const labelClass = 'block eyebrow text-xs text-bark mb-2';
 
   return (
-    <section id="contact" className="py-24 md:py-28 px-6 md:px-12 bg-cream">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+    <section id="contact" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-[0.8fr_1.2fr] gap-12 md:gap-20 items-start">
         <SlideIn direction="left">
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-terracotta mb-4">Get in Touch</p>
-          <h2 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] leading-tight text-charcoal mb-4">
-            We'd love to<br />hear from you.
-          </h2>
-          <p className="text-base text-charcoal-light font-light leading-relaxed mb-10 max-w-md">
-            Whether you're looking for your next home, have a question about one of our properties, or just want to say hello — we're here for you.
+          <p className="eyebrow text-sm text-bark mb-3">Contact</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-mahogany mb-4">Let&apos;s talk.</h2>
+          <p className="text-base leading-relaxed mb-10 max-w-md">
+            Renting, renewing, or thinking about management for a property you own. One form, and a person answers.
           </p>
 
           <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-warm-white flex items-center justify-center text-sage">
-                <Phone size={20} />
-              </div>
+            <div className="flex items-start gap-4">
+              <PhoneIcon className="w-6 h-6 text-bark flex-none mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-charcoal">(316) 444-4365</p>
-                <p className="text-xs text-warm-gray">Mon–Fri, 9am–5pm</p>
+                <a href={site.phone.tel} className="text-sm font-semibold text-mahogany">{site.phone.display}</a>
+                <p className="text-sm">{site.hours.display}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-warm-white flex items-center justify-center text-sage">
-                <Mail size={20} />
-              </div>
+            <div className="flex items-start gap-4">
+              <MailIcon className="w-6 h-6 text-bark flex-none mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-charcoal">hello@spruceresidential.com</p>
-                <p className="text-xs text-warm-gray">We respond within 24 hours</p>
+                <a href={`mailto:${site.email}`} className="text-sm font-semibold text-mahogany">{site.email}</a>
+                <p className="text-sm">We respond within 24 hours</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-warm-white flex items-center justify-center text-sage">
-                <MapPin size={20} />
-              </div>
+            <div className="flex items-start gap-4">
+              <HouseIcon className="w-6 h-6 text-bark flex-none mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-charcoal">Wichita, Kansas</p>
-                <p className="text-xs text-warm-gray">Serving the entire metro area</p>
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-mahogany">{addressLine}</a>
+                <p className="text-sm">Serving the Wichita metro</p>
               </div>
             </div>
           </div>
         </SlideIn>
 
         <FadeUp delay={0.15}>
-          <div className="bg-warm-white rounded-3xl p-8 md:p-10 shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
-            {submitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center py-12"
-              >
-                <div className="text-5xl mb-4">🌿</div>
-                <h3 className="font-display text-xl text-charcoal mb-2">Message sent!</h3>
-                <p className="text-sm text-charcoal-light">We'll be in touch soon.</p>
-              </motion.div>
+          <div className="rounded-3xl bg-sand/60 p-6 md:p-10 border border-bark/15">
+            {status === 'sent' ? (
+              <div className="text-center py-12" role="status">
+                <h3 className="text-xl text-mahogany mb-2">Message sent.</h3>
+                <p className="text-sm">We&apos;ll be in touch soon.</p>
+                <button type="button" onClick={() => setStatus('idle')} className="mt-6 text-sm text-bark underline underline-offset-2">
+                  Send another
+                </button>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate={false}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-semibold text-charcoal-light uppercase tracking-wider mb-2">
-                      Name
-                    </label>
+                    <label htmlFor="inq-name" className={labelClass}>Name</label>
                     <input
+                      id="inq-name"
                       type="text"
                       name="name"
                       required
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       onFocus={() => setFocused('name')}
@@ -111,13 +123,13 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-charcoal-light uppercase tracking-wider mb-2">
-                      Email
-                    </label>
+                    <label htmlFor="inq-email" className={labelClass}>Email</label>
                     <input
+                      id="inq-email"
                       type="email"
                       name="email"
                       required
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       onFocus={() => setFocused('email')}
@@ -130,25 +142,24 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-semibold text-charcoal-light uppercase tracking-wider mb-2">
-                      Phone
-                    </label>
+                    <label htmlFor="inq-phone" className={labelClass}>Phone</label>
                     <input
+                      id="inq-phone"
                       type="tel"
                       name="phone"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       onFocus={() => setFocused('phone')}
                       onBlur={() => setFocused(null)}
-                      placeholder="(316) 444-4365"
+                      placeholder={site.phone.display}
                       className={inputClass('phone')}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-charcoal-light uppercase tracking-wider mb-2">
-                      I'm interested in
-                    </label>
+                    <label htmlFor="inq-type" className={labelClass}>I am a</label>
                     <select
+                      id="inq-type"
                       name="type"
                       value={formData.type}
                       onChange={handleChange}
@@ -156,19 +167,17 @@ export default function Contact() {
                       onBlur={() => setFocused(null)}
                       className={inputClass('type')}
                     >
-                      <option value="general">General inquiry</option>
-                      <option value="renting">Renting a home</option>
-                      <option value="maintenance">Maintenance</option>
-                      <option value="other">Something else</option>
+                      {inquiryTypes.map((t) => (
+                        <option key={t.value} value={t.value}>{t.label}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-charcoal-light uppercase tracking-wider mb-2">
-                    Message
-                  </label>
+                  <label htmlFor="inq-message" className={labelClass}>Message</label>
                   <textarea
+                    id="inq-message"
                     name="message"
                     required
                     rows={4}
@@ -181,13 +190,20 @@ export default function Contact() {
                   />
                 </div>
 
-                <div className="p-4 bg-cream rounded-xl flex flex-col gap-3">
-                  <p className="text-xs leading-relaxed text-charcoal-light">
+                {/* Honeypot: real people never see or fill this. */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="inq-website">Website</label>
+                  <input id="inq-website" type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                </div>
+
+                {/* SMS consent. This wording carries the A2P 10DLC registration. Restyle, never reword. */}
+                <div className="p-4 bg-sand rounded-xl flex flex-col gap-3 border border-bark/20">
+                  <p className="text-xs leading-relaxed text-bark">
                     Spruce Residential LLC would like your consent to send informational text message communications from +13164444365 to your mobile number listed above, in response to your questions or to provide information relevant to your relationship with us. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply &apos;STOP&apos; to unsubscribe at any time. Reply &apos;HELP&apos; for assistance or more information. We do not share your mobile opt-in information with anyone. See our{' '}
-                    <a href="/privacy" className="text-terracotta underline hover:text-terracotta-dark">privacy policy and messaging terms and conditions</a>
+                    <a href="/privacy" className="text-bark underline hover:text-mahogany">privacy policy and messaging terms and conditions</a>
                     {' '}for more information.
                   </p>
-                  <label className="flex items-center gap-2 text-xs text-charcoal-light cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-bark cursor-pointer">
                     <input
                       type="radio"
                       name="smsConsent"
@@ -195,29 +211,36 @@ export default function Contact() {
                       required
                       checked={formData.smsConsent === 'yes'}
                       onChange={(e) => setFormData({ ...formData, smsConsent: e.target.value })}
-                      className="accent-sage flex-shrink-0"
+                      className="accent-spruce flex-shrink-0"
                     />
                     Yes, I consent to receive informational messages from Spruce Residential LLC
                   </label>
-                  <label className="flex items-center gap-2 text-xs text-charcoal-light cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-bark cursor-pointer">
                     <input
                       type="radio"
                       name="smsConsent"
                       value="no"
                       checked={formData.smsConsent === 'no'}
                       onChange={(e) => setFormData({ ...formData, smsConsent: e.target.value })}
-                      className="accent-sage flex-shrink-0"
+                      className="accent-spruce flex-shrink-0"
                     />
                     No, I do not want to receive any text messages from Spruce Residential LLC
                   </label>
-              </div>
+                </div>
+
+                {status === 'error' && (
+                  <p className="text-sm text-bark" role="alert">
+                    {error} Call us at <a href={site.phone.tel} className="underline">{site.phone.display}</a> or email{' '}
+                    <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
+                  </p>
+                )}
 
                 <button
                   type="submit"
-                  className="mt-2 inline-flex items-center justify-center gap-2 bg-sage text-warm-white px-8 py-3.5 rounded-full font-semibold text-[0.95rem] hover:bg-sage-dark hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(122,139,111,0.3)] transition-all duration-300 w-full sm:w-auto"
+                  disabled={status === 'sending'}
+                  className="mt-2 inline-flex items-center justify-center rounded-full bg-spruce px-8 py-3.5 text-[0.95rem] font-semibold text-highlight transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 w-full sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spruce"
                 >
-                  <Send size={16} />
-                  Send Message
+                  {status === 'sending' ? 'Sending...' : 'Send message'}
                 </button>
               </form>
             )}

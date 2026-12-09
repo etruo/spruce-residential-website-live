@@ -1,50 +1,53 @@
 'use client';
 
-import { StaggerContainer, StaggerItem } from './Animations';
-import { FadeUp } from './Animations';
+import { FadeUp, StaggerContainer, StaggerItem } from './Animations';
+import { KeyIcon, HouseIcon, WrenchIcon, Squiggle } from './icons';
 
+// The three brand pillars. Names stay as written; copy is the site's own.
 const values = [
   {
-    icon: '🤝',
+    Icon: KeyIcon,
     title: 'Lasting Relationships',
     description: 'We believe a lease is just the beginning. We build trust through consistent communication, genuine care, and following through on every promise.',
   },
   {
-    icon: '🏘️',
+    Icon: HouseIcon,
     title: 'Community Builders',
     description: 'We invest in the neighborhoods we serve. From local partnerships to community events, we help create places where people want to put down roots.',
   },
   {
-    icon: '✨',
-    title: 'White-Glove Service',
+    Icon: WrenchIcon,
+    title: 'White Glove Service',
     description: 'Rapid maintenance responses, proactive property care, and an attention to detail that makes all the difference. Your home deserves the best.',
   },
 ];
 
 export default function Values() {
   return (
-    <section id="values" className="py-24 md:py-28 px-6 md:px-12 bg-warm-white">
+    <section id="values" className="py-20 md:py-24 px-6 md:px-12 bg-spruce text-cream">
       <div className="max-w-7xl mx-auto">
-        <FadeUp className="text-center mb-16">
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-terracotta mb-4">Why Spruce</p>
-          <h2 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] leading-tight text-charcoal mb-4">
-            Management that actually<br />feels personal.
+        <FadeUp className="text-center mb-14">
+          <p className="eyebrow text-sm text-highlight mb-3">Why Spruce</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-cream mb-4 mx-auto max-w-[18ch]">
+            Management that actually feels{' '}
+            <span className="relative inline-block italic text-highlight">
+              personal
+              <Squiggle className="absolute left-0 right-0 -bottom-[0.3em] w-full h-[0.35em] text-seaspray" />
+            </span>
+            .
           </h2>
-          <p className="text-base text-charcoal-light max-w-xl mx-auto leading-relaxed font-light">
-            We're not a faceless corporation. We're your neighbors, invested in the same communities where we manage homes.
+          <p className="text-base leading-relaxed max-w-xl mx-auto">
+            We&apos;re not a faceless corporation. We&apos;re your neighbors, invested in the same communities where we manage homes.
           </p>
         </FadeUp>
 
-        <StaggerContainer className="grid md:grid-cols-3 gap-6">
-          {values.map((v) => (
-            <StaggerItem key={v.title}>
-              <div className="bg-cream rounded-2xl p-8 h-full group hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] transition-all duration-400 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 bg-sage scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-400" />
-                <div className="w-14 h-14 rounded-2xl bg-warm-white flex items-center justify-center text-2xl mb-5">
-                  {v.icon}
-                </div>
-                <h3 className="font-display text-xl text-charcoal mb-3">{v.title}</h3>
-                <p className="text-sm text-charcoal-light leading-relaxed font-light">{v.description}</p>
+        <StaggerContainer className="grid md:grid-cols-3 gap-5">
+          {values.map(({ Icon, title, description }) => (
+            <StaggerItem key={title} className="h-full">
+              <div className="h-full rounded-card border-[1.5px] border-highlight px-7 py-9 text-center flex flex-col items-center gap-4">
+                <Icon className="w-9 h-9 text-highlight" />
+                <h3 className="text-xl text-highlight">{title}</h3>
+                <p className="text-[0.95rem] leading-relaxed text-cream">{description}</p>
               </div>
             </StaggerItem>
           ))}

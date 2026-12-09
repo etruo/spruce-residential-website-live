@@ -2,9 +2,10 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Values from '@/components/Values';
 import Listings from '@/components/Listings';
-import Portal from '@/components/Portal';
-import About from '@/components/About';
 import Testimonials from '@/components/Testimonials';
+import ResidentTools from '@/components/ResidentTools';
+import Owners from '@/components/Owners';
+import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -16,7 +17,8 @@ export default function Home() {
       <Values />
       <Listings />
       <Testimonials />
-      <Portal />
+      <ResidentTools />
+      <Owners />
       <About />
       <Contact />
       <Footer />
