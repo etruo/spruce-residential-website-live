@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { FadeUp, SlideIn } from './Animations';
-import { PhoneIcon, MailIcon, HouseIcon } from './icons';
+import { PhoneIcon, MailIcon, HouseIcon, KeyIcon, PortalIcon, PropertyIcon } from './icons';
 import { site, addressLine, mapsUrl } from '@/lib/site';
 
 const inquiryTypes = [
@@ -15,15 +15,23 @@ const inquiryTypes = [
 
 const emptyForm = { name: '', email: '', phone: '', type: 'general', message: '', smsConsent: '', website: '' };
 
-export default function Contact({ defaultType = 'general', heading = "Let's talk.", intro = 'Renting, renewing, or thinking about management for a property you own. One form, and a person answers.' }) {
+// Ethan 12/9: not one big text block. Three cards first; the form opens for the card you pick.
+const choices = [
+  { type: 'renting', Icon: KeyIcon, tone: 'bg-seaspray text-forest', title: 'I am looking for a home', blurb: 'Ask about a listing, a showing or an application.' },
+  { type: 'resident', Icon: PortalIcon, tone: 'bg-sand text-bark', title: 'I live in a Spruce home', blurb: 'Lease questions, renewals, anything the portal does not cover.' },
+  { type: 'owner', Icon: PropertyIcon, tone: 'bg-highlight text-spruce', title: 'I own a property', blurb: 'Talk to us about management.' },
+];
+
+export default function Contact({ defaultType = 'general', heading = "Let's talk.", intro = 'Pick the card that fits and a short form opens. A person answers.', showChoices = true }) {
   const [formData, setFormData] = useState({ ...emptyForm, type: defaultType });
+  const [open, setOpen] = useState(!showChoices);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
   const [focused, setFocused] = useState(null);
 
   // The Owners section preselects "Property owner" through this event.
   useEffect(() => {
-    const onInquiry = (e) => setFormData((f) => ({ ...f, type: e.detail?.type || f.type }));
+    const onInquiry = (e) => { setFormData((f) => ({ ...f, type: e.detail?.type || f.type })); setOpen(true); };
     window.addEventListener('spruce:inquiry', onInquiry);
     return () => window.removeEventListener('spruce:inquiry', onInquiry);
   }, []);
@@ -92,7 +100,24 @@ export default function Contact({ defaultType = 'general', heading = "Let's talk
         </SlideIn>
 
         <FadeUp delay={0.15}>
-          <div className="rounded-3xl p-6 md:p-10 border border-spruce/30">
+          {showChoices && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5" role="group" aria-label="What is this about">
+              {choices.map(({ type, Icon, tone, title, blurb }) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => { setFormData((f) => ({ ...f, type })); setOpen(true); setStatus('idle'); }}
+                  aria-pressed={open && formData.type === type}
+                  className={`text-left rounded-2xl p-5 flex flex-col gap-2 transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${tone} ${open && formData.type === type ? 'ring-2 ring-forest' : ''}`}
+                >
+                  <Icon className="w-7 h-7" />
+                  <span className="font-semibold leading-tight">{title}</span>
+                  <span className="text-sm">{blurb}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className={`rounded-3xl p-6 md:p-10 border border-spruce/30 ${open ? '' : 'hidden'}`} id="inquiry-form">
             {status === 'sent' ? (
               <div className="text-center py-12" role="status">
                 <h3 className="text-xl text-forest mb-2">Message sent.</h3>

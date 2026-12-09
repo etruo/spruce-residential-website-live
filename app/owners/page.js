@@ -20,6 +20,7 @@ export default function OwnersPage() {
       <Owners />
       <Contact
         defaultType="owner"
+        showChoices={false}
         heading="Tell us about your property."
         intro="Address, unit count and what you need. We call you back, usually the same business day."
       />

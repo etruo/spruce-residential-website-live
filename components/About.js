@@ -1,29 +1,36 @@
 'use client';
 
 import { SlideIn, StaggerContainer, StaggerItem } from './Animations';
-import { TreeIcon, HouseIcon, KeyIcon, PropertyIcon } from './icons';
+import { TreeIcon, WrenchIcon, DocumentsIcon, HouseIcon, ChatIcon } from './icons';
 import { scrollToAnchor } from '@/lib/scroll';
 
+// How we operate, from the brand kit's core values (page 4). Why Spruce above makes the
+// promise; this list says what it looks like day to day, so the two sections do not repeat.
 const aboutValues = [
   {
     Icon: TreeIcon,
-    title: 'Locally Rooted',
-    description: 'Born and raised in Wichita. We know this city inside and out: its neighborhoods, its people, and what makes it home.',
+    title: 'Hospitality, not landlording',
+    description: 'We treat the people who live in our homes like guests we want to keep, not a signature and a monthly check.',
+  },
+  {
+    Icon: WrenchIcon,
+    title: 'Rapid response',
+    description: 'Quick service is how we measure care. A maintenance request gets a person, not a queue.',
+  },
+  {
+    Icon: DocumentsIcon,
+    title: 'Fixed right, not patched',
+    description: 'Long-term solutions over band-aids, so the same problem does not come back next season.',
   },
   {
     Icon: HouseIcon,
-    title: 'Home-First Mindset',
-    description: 'Every decision we make starts with one question: does this make our residents feel more at home?',
+    title: 'Design that respects the building',
+    description: 'We spruce up older homes with renewed life and good design while staying cost conscious.',
   },
   {
-    Icon: KeyIcon,
-    title: 'Relationships Over Rent Checks',
-    description: 'We measure success by how long residents stay, not how fast we can turn a unit. Lasting relationships are the whole point.',
-  },
-  {
-    Icon: PropertyIcon,
-    title: 'Neighborhood Success',
-    description: "We believe that when we take care of our homes and residents, entire neighborhoods get better. That's the ripple effect we're after.",
+    Icon: ChatIcon,
+    title: 'And we have fun doing it',
+    description: 'Hands-on, local, honest, and not too serious about ourselves. You will notice.',
   },
 ];
 

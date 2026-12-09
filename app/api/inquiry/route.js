@@ -11,8 +11,8 @@ import { site } from '@/lib/site';
 // Env (set in Vercel):
 //   RESEND_API_KEY        from resend.com, domain spruceresidential.com verified
 //   INQUIRY_FROM          e.g. "Spruce Residential <website@spruceresidential.com>"
-//   INQUIRY_TO            default inbox, default hello@spruceresidential.com
-//   INQUIRY_TO_OWNERS     comma-separated inboxes for "Property owner" inquiries (Ethan + Brisa)
+//   INQUIRY_TO            comma-separated inboxes for every inquiry (Ethan + Brisa); default hello@spruceresidential.com
+//   INQUIRY_TO_OWNERS     optional separate inboxes for "Property owner" inquiries
 //   INQUIRY_RECORDS       bcc on every send, default INQUIRY_TO (consent record)
 //   INQUIRY_CC            optional, e.g. the AppFolio inbound lead address once confirmed
 
@@ -108,7 +108,9 @@ export async function POST(request) {
 
   const receivedAt = new Date().toISOString();
   const typeLabel = TYPES[type];
-  const defaultTo = [process.env.INQUIRY_TO || site.email];
+  // Ethan 12/9: keep it simple, every inquiry goes to the same inboxes (his and Brisa's,
+  // set in INQUIRY_TO). INQUIRY_TO_OWNERS stays optional for a separate owner inbox later.
+  const defaultTo = splitList(process.env.INQUIRY_TO).length ? splitList(process.env.INQUIRY_TO) : [site.email];
   const owners = splitList(process.env.INQUIRY_TO_OWNERS);
   const to = type === 'owner' && owners.length ? owners : defaultTo;
   const cc = splitList(process.env.INQUIRY_CC);

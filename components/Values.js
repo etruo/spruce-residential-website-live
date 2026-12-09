@@ -4,19 +4,23 @@ import { FadeUp, StaggerContainer, StaggerItem } from './Animations';
 import { KeyIcon, HouseIcon, WrenchIcon, Squiggle } from './icons';
 
 // The three brand pillars. Names stay as written; copy is the site's own.
+// Each card carries one of the kit's alternate colors (Ethan 12/9): seaspray, sand, highlight.
 const values = [
   {
     Icon: KeyIcon,
+    tone: 'bg-seaspray text-forest',
     title: 'Lasting Relationships',
     description: 'We believe a lease is just the beginning. We build trust through consistent communication, genuine care, and following through on every promise.',
   },
   {
     Icon: HouseIcon,
+    tone: 'bg-sand text-bark',
     title: 'Community Builders',
     description: 'We invest in the neighborhoods we serve. From local partnerships to community events, we help create places where people want to put down roots.',
   },
   {
     Icon: WrenchIcon,
+    tone: 'bg-highlight text-spruce',
     title: 'White Glove Service',
     description: 'Rapid maintenance responses, proactive property care, and an attention to detail that makes all the difference. Your home deserves the best.',
   },
@@ -42,12 +46,12 @@ export default function Values() {
         </FadeUp>
 
         <StaggerContainer className="grid md:grid-cols-3 gap-5">
-          {values.map(({ Icon, title, description }) => (
+          {values.map(({ Icon, tone, title, description }) => (
             <StaggerItem key={title} className="h-full">
-              <div className="h-full rounded-card border-[1.5px] border-spruce px-7 py-9 text-center flex flex-col items-center gap-4">
-                <Icon className="w-9 h-9 text-spruce" />
-                <h3 className="text-xl text-spruce">{title}</h3>
-                <p className="text-[0.95rem] leading-relaxed text-forest">{description}</p>
+              <div className={`h-full rounded-card px-7 py-9 text-center flex flex-col items-center gap-4 ${tone}`}>
+                <Icon className="w-9 h-9" />
+                <h3 className="text-xl">{title}</h3>
+                <p className="text-[0.95rem] leading-relaxed">{description}</p>
               </div>
             </StaggerItem>
           ))}
