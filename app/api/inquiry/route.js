@@ -1,16 +1,23 @@
 import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
 import { site } from '@/lib/site';
 
-// Website inquiry form. Validates, drops bots, rate-limits, and emails the message
-// through Resend's REST API (no SDK). Without RESEND_API_KEY it runs dry on previews
-// and local builds (logs the full message, returns ok). In production without a key
-// it refuses, so the visitor sees the phone and email fallback instead of a false
-// "sent". Every email also goes to a records inbox so the SMS consent answer has a
-// durable home regardless of who the inquiry was routed to.
+// Website inquiry form. Validates, drops bots, rate-limits, and emails the message.
+// Two ways to send, checked in this order:
+//   1. Our own Google Workspace mailbox over SMTP (SMTP_USER + SMTP_PASS, an app password).
+//      Nothing to sign up for and no DNS; mail comes from our own domain.
+//   2. Resend's REST API (RESEND_API_KEY), domain verified at resend.com.
+// With neither set it runs dry on previews and local builds (logs the full message,
+// returns ok). In production with neither set it refuses, so the visitor sees the
+// phone and email fallback instead of a false "sent". Every email also goes to a
+// records inbox so the SMS consent answer has a durable home.
 //
 // Env (set in Vercel):
-//   RESEND_API_KEY        from resend.com, domain spruceresidential.com verified
-//   INQUIRY_FROM          e.g. "Spruce Residential <website@spruceresidential.com>"
+//   SMTP_USER             the Workspace mailbox that sends, e.g. hello@spruceresidential.com
+//   SMTP_PASS             a Google app password for that mailbox (2-step verification on)
+//   SMTP_HOST, SMTP_PORT  default smtp.gmail.com, 465
+//   RESEND_API_KEY        alternative sender, from resend.com
+//   INQUIRY_FROM          e.g. "Spruce Residential <hello@spruceresidential.com>" (SMTP: must be the mailbox or one of its aliases)
 //   INQUIRY_TO            comma-separated inboxes for every inquiry (Ethan + Brisa); default hello@spruceresidential.com
 //   INQUIRY_TO_OWNERS     optional separate inboxes for "Property owner" inquiries
 //   INQUIRY_RECORDS       bcc on every send, default INQUIRY_TO (consent record)
@@ -130,11 +137,32 @@ export async function POST(request) {
   ].join('\n');
   const html = `<pre style="font-family:system-ui,sans-serif;white-space:pre-wrap">${escapeHtml(text)}</pre>`;
 
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
   const apiKey = process.env.RESEND_API_KEY;
+
+  if (smtpUser && smtpPass) {
+    const from = process.env.INQUIRY_FROM || `${site.name} <${smtpUser}>`;
+    try {
+      const transport = nodemailer.createTransport({
+        host: process.env.SMTP_HOST || 'smtp.gmail.com',
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: Number(process.env.SMTP_PORT || 465) === 465,
+        auth: { user: smtpUser, pass: smtpPass },
+      });
+      const info = await transport.sendMail({ from, to, cc: cc.length ? cc : undefined, bcc: bcc.length ? bcc : undefined, replyTo: email, subject, text, html });
+      console.log('[inquiry] sent via smtp', JSON.stringify({ id: info.messageId, to, bcc, subject, smsConsent, receivedAt }));
+      return NextResponse.json({ ok: true });
+    } catch (err) {
+      console.error('[inquiry] smtp failed', err?.message, JSON.stringify({ subject, text }));
+      return NextResponse.json({ ok: false, error: 'We could not send your message.' }, { status: 502 });
+    }
+  }
+
   if (!apiKey) {
     if (process.env.VERCEL_ENV === 'production') {
       // Never show a false "sent" on the live site. The log keeps the message.
-      console.error('[inquiry] RESEND_API_KEY missing in production; message not sent', JSON.stringify({ to, subject, text }));
+      console.error('[inquiry] no sender configured in production (SMTP_USER/SMTP_PASS or RESEND_API_KEY); message not sent', JSON.stringify({ to, subject, text }));
       return NextResponse.json({ ok: false, error: 'Our form is not taking messages right now.' }, { status: 503 });
     }
     console.log('[inquiry dry-run] would send', JSON.stringify({ to, cc, bcc, subject, replyTo: email, text }));
