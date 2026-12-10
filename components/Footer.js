@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10 pb-12 border-b border-cream/15">
           <div>
             <a href="/" className="inline-flex text-cream mb-5">
-              <Logo size={44} />
+              <Logo size={40} />
             </a>
             <p className="text-sm leading-relaxed max-w-[300px] text-cream/85">{site.description}</p>
           </div>
