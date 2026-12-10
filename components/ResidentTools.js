@@ -52,6 +52,7 @@ export default function ResidentTools() {
         <p className="mt-8 text-sm">
           Office hours {site.hours.display} ·{' '}
           <a href={site.phone.tel} className="underline underline-offset-2">{site.phone.display}</a>
+          {' '}· Emergencies any hour: call and press 4.
         </p>
       </div>
     </section>

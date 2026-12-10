@@ -79,7 +79,16 @@ export default function Contact({ defaultType = 'general', heading = "Let's talk
               <PhoneIcon className="w-6 h-6 text-spruce flex-none mt-0.5" />
               <div>
                 <a href={site.phone.tel} className="text-sm font-semibold text-forest">{site.phone.display}</a>
-                <p className="text-sm">{site.hours.display}</p>
+                <p className="text-sm">{site.hours.display}. Press an extension any time:</p>
+                <ul className="mt-2 grid grid-cols-[auto_1fr_auto] gap-x-3 gap-y-1 text-sm">
+                  {site.extensions.map((x) => (
+                    <li key={x.key} className="contents">
+                      <span className="font-semibold text-spruce tabular-nums">{x.key}</span>
+                      <span>{x.label}</span>
+                      <span className="text-forest/70">{x.hours}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
             <div className="flex items-start gap-4">
