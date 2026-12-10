@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { FadeUp, SlideIn } from './Animations';
-import { PhoneIcon, MailIcon, HouseIcon, KeyIcon, PortalIcon, PropertyIcon } from './icons';
+import { PhoneIcon, MailIcon, HouseIcon, KeyIcon, PortalIcon, PropertyIcon, ArrowUpIcon } from './icons';
 import { site, addressLine, mapsUrl } from '@/lib/site';
 
 const inquiryTypes = [
@@ -108,11 +108,12 @@ export default function Contact({ defaultType = 'general', heading = "Let's talk
                   type="button"
                   onClick={() => { setFormData((f) => ({ ...f, type })); setOpen(true); setStatus('idle'); }}
                   aria-pressed={open && formData.type === type}
-                  className={`text-left rounded-2xl p-5 flex flex-col gap-2 transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${tone} ${open && formData.type === type ? 'ring-2 ring-forest' : ''}`}
+                  className={`text-left rounded-2xl p-5 flex flex-col gap-2 border-2 border-forest/15 shadow-[0_2px_0_rgba(22,40,2,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-forest hover:shadow-[0_6px_0_rgba(22,40,2,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${tone} ${open && formData.type === type ? 'ring-2 ring-forest' : ''}`}
                 >
-                  <Icon className="w-7 h-7" />
+                  <span className="flex items-start justify-between"><Icon className="w-7 h-7" /><ArrowUpIcon className="w-5 h-5 rotate-90 opacity-70" /></span>
                   <span className="font-semibold leading-tight">{title}</span>
                   <span className="text-sm">{blurb}</span>
+                  <span className="mt-1 text-xs font-semibold underline underline-offset-2">Start here</span>
                 </button>
               ))}
             </div>

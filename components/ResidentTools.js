@@ -1,7 +1,7 @@
 'use client';
 
 import { FadeUp, StaggerContainer, StaggerItem } from './Animations';
-import { DollarIcon, WrenchIcon, PortalIcon, DocumentsIcon } from './icons';
+import { DollarIcon, WrenchIcon, PortalIcon, DocumentsIcon, ArrowUpIcon } from './icons';
 import { site, residentLinks } from '@/lib/site';
 
 const icons = {
@@ -34,12 +34,15 @@ export default function ResidentTools() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col gap-3 rounded-2xl bg-cream p-6 text-forest transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  className="group flex h-full flex-col gap-3 rounded-2xl bg-cream p-6 text-forest border-2 border-forest/15 shadow-[0_2px_0_rgba(22,40,2,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-forest hover:shadow-[0_6px_0_rgba(22,40,2,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                 >
-                  <Icon className="w-8 h-8 text-spruce" />
+                  <span className="flex items-start justify-between">
+                    <Icon className="w-8 h-8 text-spruce" />
+                    <ArrowUpIcon className="w-5 h-5 rotate-90 text-spruce opacity-70 transition-opacity group-hover:opacity-100" />
+                  </span>
                   <span className="font-semibold text-forest text-lg leading-tight">{link.label}</span>
                   <span className="text-sm">{link.blurb}</span>
-                  <span className="mt-auto text-xs text-spruce">Opens AppFolio</span>
+                  <span className="mt-auto inline-flex w-fit items-center rounded-full bg-spruce px-3.5 py-1.5 text-xs font-semibold text-highlight">Open in AppFolio</span>
                 </a>
               </StaggerItem>
             );

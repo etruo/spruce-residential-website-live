@@ -40,18 +40,15 @@ export default function Values() {
             </span>
             .
           </h2>
-          <p className="text-base leading-relaxed max-w-xl mx-auto">
-            We&apos;re not a faceless corporation. We&apos;re your neighbors, invested in the same communities where we manage homes.
-          </p>
         </FadeUp>
 
         <StaggerContainer className="grid md:grid-cols-3 gap-5">
           {values.map(({ Icon, tone, title, description }) => (
             <StaggerItem key={title} className="h-full">
               <div className={`h-full rounded-card px-7 py-9 text-center flex flex-col items-center gap-4 ${tone}`}>
-                <Icon className="w-9 h-9" />
-                <h3 className="text-xl">{title}</h3>
-                <p className="text-[0.95rem] leading-relaxed">{description}</p>
+                <Icon className="w-10 h-10" />
+                <h3 className="text-2xl">{title}</h3>
+                <p className="text-[1.08rem] leading-relaxed">{description}</p>
               </div>
             </StaggerItem>
           ))}

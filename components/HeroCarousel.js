@@ -13,13 +13,11 @@ const slides = [
   { src: '/photos/hero-stoneybrook-pool.jpg', alt: 'Community pool at Stoneybrook seen from above', place: 'Stoneybrook' },
   { src: '/photos/hero-155-n-dowell-front.jpg', alt: 'Renovated single-story home with a covered front porch and wide lawn', place: '155 N Dowell' },
   { src: '/photos/hero-2141-s-erie-living.jpg', alt: 'Renovated living room with a vaulted beamed ceiling and a freestanding fireplace on a brick hearth', place: '2141 S Erie St' },
-  { src: '/photos/hero-6910-mainsgate-front.jpg', alt: 'Renovated grey home with an attached two-car garage under tall trees', place: '6910 E Mainsgate' },
   { src: '/photos/hero-150-s-tyler.jpg', alt: 'Single-story home with a wide lawn and attached garage', place: '150 S Tyler Rd' },
-  { src: '/photos/hero-226-s-fern-kitchen.jpg', alt: 'Renovated kitchen with walnut cabinets, a quartz island and stainless appliances', place: '226 S Fern Ave' },
+  { src: '/photos/hero-6910-mainsgate-living.jpg', alt: 'Renovated living room with a high vaulted ceiling, wood floors and a fireplace', place: '6910 E Mainsgate' },
   { src: '/photos/hero-2141-s-erie.jpg', alt: 'Renovated red mid-century home under mature trees', place: '2141 S Erie St' },
-  { src: '/photos/hero-155-n-dowell-door.jpg', alt: 'White renovated home with a red front door and fenced yard', place: '155 N Dowell' },
+  { src: '/photos/hero-226-s-fern-kitchen.jpg', alt: 'Renovated kitchen with walnut cabinets, a quartz island and stainless appliances', place: '226 S Fern Ave' },
   { src: '/photos/hero-glendale-916.jpg', alt: 'Duplex with a shared front lawn under mature trees', place: 'Glendale' },
-  { src: '/photos/hero-stoneybrook-clubhouse.jpg', alt: 'Clubhouse lounge with a beamed ceiling', place: 'Stoneybrook clubhouse' },
 ];
 
 const INTERVAL_MS = 6000;
