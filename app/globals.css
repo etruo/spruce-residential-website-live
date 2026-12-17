@@ -2,30 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+/* Brand Kit v1.0 tokens. The font is loaded in app/layout.js through next/font and exposed as --font-brand. */
+:root {
+  --spruce-cream: #E9E2D0;
+  --spruce-green: #35420A;
+  --spruce-earth: #797D42;
+  --spruce-highlight: #DAFEA4;
+  --spruce-seaspray: #88B7C1;
+  --spruce-bark: #935210;
+  --spruce-sand: #FFE9C0;
+  --spruce-forest: #162802;
+  --spruce-mahogany: #351A00;
+}
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #2C2C2C;
-  background: #FDFBF7;
+  font-family: var(--font-brand), 'Basic Sans', system-ui, sans-serif;
+  color: var(--spruce-forest);
+  background: var(--spruce-cream);
+  letter-spacing: 0;
   overflow-x: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #F5F0E8; }
-::-webkit-scrollbar-thumb { background: #B5AFA5; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #7A8B6F; }
+/* Kit type rules: headline semibold, line height 1:1, letter spacing 0. */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.05;
+  text-wrap: balance;
+}
 
-/* AppFolio iframe styling */
+/* Subheadline: regular, all caps, no tracking. */
+.eyebrow {
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--spruce-cream); }
+::-webkit-scrollbar-thumb { background: var(--spruce-earth); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--spruce-green); }
+
+/* AppFolio listings embed */
 .appfolio-iframe {
   width: 100%;
   min-height: 800px;
   border-radius: 16px;
-  border: 1px solid #EDE6D8;
-  overflow: hidden;
+  border: 0;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

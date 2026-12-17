@@ -1,50 +1,54 @@
 'use client';
 
-import { StaggerContainer, StaggerItem } from './Animations';
-import { FadeUp } from './Animations';
+import { FadeUp, StaggerContainer, StaggerItem } from './Animations';
+import { KeyIcon, HouseIcon, WrenchIcon, Squiggle } from './icons';
 
+// The three brand pillars. Names stay as written; copy is the site's own.
+// Each card carries one of the kit's alternate colors (Ethan 12/9): seaspray, sand, highlight.
 const values = [
   {
-    icon: '🤝',
+    Icon: KeyIcon,
+    tone: 'bg-seaspray text-forest',
     title: 'Lasting Relationships',
     description: 'We believe a lease is just the beginning. We build trust through consistent communication, genuine care, and following through on every promise.',
   },
   {
-    icon: '🏘️',
+    Icon: HouseIcon,
+    tone: 'bg-sand text-bark',
     title: 'Community Builders',
     description: 'We invest in the neighborhoods we serve. From local partnerships to community events, we help create places where people want to put down roots.',
   },
   {
-    icon: '✨',
-    title: 'White-Glove Service',
+    Icon: WrenchIcon,
+    tone: 'bg-highlight text-spruce',
+    title: 'White Glove Service',
     description: 'Rapid maintenance responses, proactive property care, and an attention to detail that makes all the difference. Your home deserves the best.',
   },
 ];
 
 export default function Values() {
   return (
-    <section id="values" className="py-24 md:py-28 px-6 md:px-12 bg-warm-white">
+    <section id="values" className="py-20 md:py-24 px-6 md:px-12 bg-cream text-forest">
       <div className="max-w-7xl mx-auto">
-        <FadeUp className="text-center mb-16">
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-terracotta mb-4">Why Spruce</p>
-          <h2 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] leading-tight text-charcoal mb-4">
-            Management that actually<br />feels personal.
+        <FadeUp className="text-center mb-14">
+          <p className="eyebrow text-sm text-spruce mb-3">Why Spruce</p>
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] text-forest mb-4 mx-auto max-w-[18ch]">
+            Management that actually feels{' '}
+            <span className="relative inline-block italic text-spruce">
+              personal
+              <Squiggle className="absolute left-0 -bottom-[0.32em] w-full h-[0.45em] text-seaspray" preserveAspectRatio="none" />
+            </span>
+            .
           </h2>
-          <p className="text-base text-charcoal-light max-w-xl mx-auto leading-relaxed font-light">
-            We're not a faceless corporation. We're your neighbors, invested in the same communities where we manage homes.
-          </p>
         </FadeUp>
 
-        <StaggerContainer className="grid md:grid-cols-3 gap-6">
-          {values.map((v) => (
-            <StaggerItem key={v.title}>
-              <div className="bg-cream rounded-2xl p-8 h-full group hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] transition-all duration-400 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 bg-sage scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-400" />
-                <div className="w-14 h-14 rounded-2xl bg-warm-white flex items-center justify-center text-2xl mb-5">
-                  {v.icon}
-                </div>
-                <h3 className="font-display text-xl text-charcoal mb-3">{v.title}</h3>
-                <p className="text-sm text-charcoal-light leading-relaxed font-light">{v.description}</p>
+        <StaggerContainer className="grid md:grid-cols-3 gap-5">
+          {values.map(({ Icon, tone, title, description }) => (
+            <StaggerItem key={title} className="h-full">
+              <div className={`h-full rounded-card px-7 py-9 text-center flex flex-col items-center gap-4 ${tone}`}>
+                <Icon className="w-10 h-10" />
+                <h3 className="text-2xl">{title}</h3>
+                <p className="text-[1.08rem] leading-relaxed">{description}</p>
               </div>
             </StaggerItem>
           ))}
